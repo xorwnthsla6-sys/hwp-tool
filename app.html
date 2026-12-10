@@ -179,7 +179,7 @@ body.fire section:not(#secFire):not(.keep){display:none}
 .fireSlot.on{font-size:0}
 </style>
   <section id="secFire">
-    <h2>2. 제목과 사진 <small>칸을 누르거나 사진을 끌어 넣으세요</small></h2>
+    <h2>2. 제목과 사진 <small>칸 누르기, 끌어넣기, Ctrl+V 붙여넣기</small></h2>
     <div class="fireBlock" style="margin-bottom:18px">
       <input type="text" class="fireTitle" placeholder="제목1" maxlength="60" aria-label="제목1" style="width:100%;box-sizing:border-box">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
@@ -1582,9 +1582,23 @@ document.querySelectorAll('.fireSlot').forEach((el, i) => {
     fireFiles[i] = f; img.src = URL.createObjectURL(f); img.hidden = false; el.classList.add('on');
   };
   input.addEventListener('change', () => set(input.files[0]));
+  el.fireSet = set;
   el.addEventListener('dragover', e => { e.preventDefault(); e.stopPropagation(); });
   el.addEventListener('drop', e => { e.preventDefault(); e.stopPropagation(); set(e.dataTransfer.files[0]); });
 });
+// 붙여넣기: 마우스를 올린 칸, 없으면 첫 번째 빈 칸부터
+window.addEventListener('paste', e => {
+  if (!document.body.classList.contains('fire') || document.body.classList.contains('locked')) return;
+  const imgs = [...(e.clipboardData?.items || [])].filter(x => x.type.startsWith('image/')).map(x => x.getAsFile()).filter(Boolean);
+  if (!imgs.length) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  const slots = [...document.querySelectorAll('.fireSlot')], msg = document.getElementById('fireMsg');
+  let i = slots.findIndex(el => el.matches(':hover'));
+  if (i < 0) i = fireFiles.findIndex(f => !f);
+  if (i < 0) { msg.textContent = '빈 칸이 없어요. 바꿀 칸에 마우스를 올리고 붙여넣으세요.'; return; }
+  imgs.slice(0, 6 - i).forEach((f, k) => slots[i + k].fireSet(f));
+  msg.textContent = '사진을 붙여넣었어요.';
+}, true);
 document.getElementById('fireMake').addEventListener('click', async () => {
   const msg = document.getElementById('fireMsg');
   try {
