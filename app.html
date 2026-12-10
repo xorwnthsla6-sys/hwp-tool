@@ -174,12 +174,12 @@ body.locked{overflow:hidden}
   <style>
 #secFire{display:none} body.fire #secFire{display:block}
 body.fire section:not(#secFire):not(.keep){display:none}
-.fireSlot{display:flex;align-items:center;justify-content:center;aspect-ratio:2/1;border:1px dashed #999;border-radius:6px;cursor:pointer;overflow:hidden}
+.fireSlot{display:flex;align-items:center;justify-content:center;aspect-ratio:2/1;border:1px dashed #999;border-radius:6px;cursor:default;overflow:hidden}
 .fireSlot img{width:100%;height:100%;object-fit:cover} .fireSlot img[hidden]{display:none}
 .fireSlot.on{font-size:0}
 </style>
   <section id="secFire">
-    <h2>2. 제목과 사진 <small>칸 누르기, 끌어넣기, Ctrl+V 붙여넣기</small></h2>
+    <h2>2. 제목과 사진 <small>사진을 끌어넣거나 Ctrl+V로 붙여넣으세요</small></h2>
     <div class="fireBlock" style="margin-bottom:18px">
       <input type="text" class="fireTitle" placeholder="제목1" maxlength="60" aria-label="제목1" style="width:100%;box-sizing:border-box">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
@@ -1583,6 +1583,7 @@ document.querySelectorAll('.fireSlot').forEach((el, i) => {
   };
   input.addEventListener('change', () => set(input.files[0]));
   el.fireSet = set;
+  el.addEventListener('click', e => e.preventDefault()); // 칸 누르기 사용 안 함
   el.addEventListener('dragover', e => { e.preventDefault(); e.stopPropagation(); });
   el.addEventListener('drop', e => { e.preventDefault(); e.stopPropagation(); set(e.dataTransfer.files[0]); });
 });
