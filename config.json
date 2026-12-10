@@ -1,0 +1,13 @@
+{
+ "appVersion": 1,
+ "enabled": true,
+ "graceDays": 3,
+ "message": "",
+ "users": [
+  {
+   "id": "admin",
+   "salt": "cba0b763848c9b87390779fe39e097a8",
+   "hash": "1a8b67b653c7c17ee17412a2d8296ed6376601ee70af53fcfd90c8f9d71a553a"
+  }
+ ]
+}
