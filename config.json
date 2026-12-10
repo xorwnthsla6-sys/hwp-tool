@@ -1,5 +1,5 @@
 {
- "appVersion": 1,
+ "appVersion": 3,
  "enabled": true,
  "graceDays": 3,
  "message": "",
@@ -8,6 +8,11 @@
    "id": "admin",
    "salt": "cba0b763848c9b87390779fe39e097a8",
    "hash": "1a8b67b653c7c17ee17412a2d8296ed6376601ee70af53fcfd90c8f9d71a553a"
+  },
+  {
+   "id": "1234",
+   "salt": "dacd91c76bf77e0ee79b85f57c8c9c1b",
+   "hash": "48e8d62a9033c302770111c0546c4d6bdb3679991ff86e30f069066806c693d0"
   }
  ]
 }
